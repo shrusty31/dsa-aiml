@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTU 1BCS305 | Data Structures &amp; Applications (All 5 Modules – 40 MCQs)</title>
+  <!-- Tailwind CSS for responsive layout and modern academic styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter font family for clear legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased min-h-screen py-4 px-3 sm:py-8 sm:px-6">
+  <div class="max-w-5xl mx-auto space-y-5">
+
+    <!-- 1. VTU 1BCS305 Academic Header Card -->
+    <header class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white px-5 py-6 sm:px-8 sm:py-7">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-widest text-blue-300">
+              Visvesvaraya Technological University, Belagavi
+            </p>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
+              Data Structures and Applications (1BCS305)
+            </h1>
+            <p class="text-sm text-slate-300">
+              Comprehensive 5-Module Multiple-Choice Assessment &bull; 40 Questions (8 per Module)
+            </p>
+          </div>
+          <div class="inline-flex items-center self-start md:self-center bg-white/10 border border-white/15 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-blue-100 shrink-0">
+            3rd Sem AIML &bull; 2025 Scheme
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Metadata Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-slate-50/80 text-xs sm:text-sm">
+        <div class="p-3.5 sm:px-4">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Program</span>
+          <span class="font-semibold text-slate-800">B.E. / B.Tech AIML</span>
+        </div>
+        <div class="p-3.5 sm:px-4">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Semester &amp; Scheme</span>
+          <span class="font-semibold text-slate-800">3rd Sem &bull; 2025 Scheme</span>
+        </div>
+        <div class="p-3.5 sm:px-4">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Course Code</span>
+          <span class="font-semibold text-slate-800">1BCS305</span>
+        </div>
+        <div class="p-3.5 sm:px-4">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Questions</span>
+          <span class="font-semibold text-slate-800">40 MCQs (8 &times; 5 Modules)</span>
+        </div>
+        <div class="p-3.5 sm:px-4 sm:col-span-2 lg:col-span-1">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">RBT Levels</span>
+          <span class="font-semibold text-slate-800">L1, L2 &amp; L3</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Sticky Live Scoreboard & 3. Interactive Filter Bar -->
+    <section
+      class="sticky top-2.5 sm:top-4 z-30 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-3.5 sm:p-5 shadow-md space-y-3.5"
+      aria-label="Live Scoreboard and Filters"
+      aria-live="polite"
+    >
+      <!-- Live Scoreboard Row -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 w-full lg:w-auto">
+          <div class="px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Attempted</span>
+            <span id="stat-attempted" class="font-extrabold text-slate-900">0 / 40</span>
+          </div>
+
+          <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-emerald-700">Correct</span>
+            <span id="stat-correct" class="font-extrabold text-emerald-900">0</span>
+          </div>
+
+          <div class="px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-blue-700">Score</span>
+            <span id="stat-score" class="font-extrabold text-blue-900">0 / 40</span>
+          </div>
+
+          <div class="px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm">
+            <span class="block text-[10px] font-semibold uppercase tracking-wider text-indigo-700">Accuracy</span>
+            <span id="stat-accuracy" class="font-extrabold text-indigo-900">0%</span>
+          </div>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="flex items-center justify-end gap-2 shrink-0">
+          <button
+            type="button"
+            id="reset-quiz-btn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-700 active:scale-95 transition cursor-pointer shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+          <span>Overall Completion Progress</span>
+          <span id="progress-label">0% (0 of 40 answered)</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Filter Controls: Module & RBT Level -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 pt-1 border-t border-slate-100">
+        <!-- Module Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by Module">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Module:</span>
+          <button type="button" data-module-filter="ALL" class="mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm">
+            All Modules (40)
+          </button>
+          <button type="button" data-module-filter="M1" class="mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Module 01
+          </button>
+          <button type="button" data-module-filter="M2" class="mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Module 02
+          </button>
+          <button type="button" data-module-filter="M3" class="mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Module 03
+          </button>
+          <button type="button" data-module-filter="M4" class="mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Module 04
+          </button>
+          <button type="button" data-module-filter="M5" class="mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Module 05
+          </button>
+        </div>
+
+        <!-- RBT Cognitive Level Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by RBT Level">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">RBT:</span>
+          <button type="button" data-rbt-filter="ALL" class="rbt-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white shadow-sm">
+            All Levels
+          </button>
+          <button type="button" data-rbt-filter="L1" class="rbt-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            L1
+          </button>
+          <button type="button" data-rbt-filter="L2" class="rbt-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            L2
+          </button>
+          <button type="button" data-rbt-filter="L3" class="rbt-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            L3
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter Status Banner -->
+    <div id="filter-status-bar" class="flex items-center justify-between text-xs sm:text-sm text-slate-600 px-1">
+      <span id="visible-count-text">Showing all 40 questions across Modules 01–05.</span>
+      <button type="button" id="clear-filters-btn" class="hidden font-semibold text-blue-600 hover:text-blue-800 underline cursor-pointer">
+        Show All 40 Questions
+      </button>
+    </div>
+
+    <!-- 4. Questions Container -->
+    <main id="questions-container" class="space-y-5" aria-label="40 Multiple Choice Questions across 5 Modules"></main>
+
+    <!-- 5. Dynamic Summary / Results Section (Per-Module & Per-RBT Breakdown) -->
+    <section
+      id="results-summary-section"
+      class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-6"
+      aria-label="Performance Breakdown by Module and RBT Level"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-700">
+            Analytics &amp; Readiness Report
+          </span>
+          <h2 id="summary-headline" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            Module &amp; RBT Cognitive Level Breakdown
+          </h2>
+        </div>
+        <span id="completion-badge" class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+          0 / 40 Completed
+        </span>
+      </div>
+
+      <!-- Per-RBT Level Breakdown Cards -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          Performance by Revised Bloom's Taxonomy (RBT) Level
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                L1 &bull; Remembering
+              </span>
+              <span id="rbt-l1-pct" class="text-xs font-bold text-emerald-800">0%</span>
+            </div>
+            <p id="rbt-l1-score" class="text-xl font-extrabold text-slate-900 mt-2.5">0 / 12</p>
+            <p id="rbt-l1-meta" class="text-xs text-slate-600 mt-0.5">0 of 12 answered</p>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                L2 &bull; Understanding
+              </span>
+              <span id="rbt-l2-pct" class="text-xs font-bold text-amber-900">0%</span>
+            </div>
+            <p id="rbt-l2-score" class="text-xl font-extrabold text-slate-900 mt-2.5">0 / 14</p>
+            <p id="rbt-l2-meta" class="text-xs text-slate-600 mt-0.5">0 of 14 answered</p>
+          </div>
+
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full">
+                L3 &bull; Applying
+              </span>
+              <span id="rbt-l3-pct" class="text-xs font-bold text-indigo-800">0%</span>
+            </div>
+            <p id="rbt-l3-score" class="text-xl font-extrabold text-slate-900 mt-2.5">0 / 14</p>
+            <p id="rbt-l3-meta" class="text-xs text-slate-600 mt-0.5">0 of 14 answered</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-Module Breakdown Grid (Modules 01–05) -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+          Performance by Syllabus Module (8 Questions per Module)
+        </h3>
+        <div id="module-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 pb-4">
+      VTU 2025 Scheme &bull; B.E. / B.Tech AIML &bull; Course Code: 1BCS305 &bull; Modules 01–05 (40 MCQs)
+    </footer>
+  </div>
+
+  <script>
+    // Syllabus Module metadata
+    const MODULES_INFO = {
+      M1: { code: "Module 01", title: "Arrays, Sparse Matrices & Polynomials" },
+      M2: { code: "Module 02", title: "Stacks, Queues & Expression Evaluation" },
+      M3: { code: "Module 03", title: "Circular Queues & Linked Lists" },
+      M4: { code: "Module 04", title: "Trees & Binary Search Trees" },
+      M5: { code: "Module 05", title: "Graphs, Traversals, MST, Shortest Paths & Hashing" }
+    };
+
+    // 40 VTU 1BCS305 MCQs: 8 questions per module across Modules 01-05 (RBT L1, L2, L3)
+    const QUESTIONS_BANK = [
+      // ==================== MODULE 01 (Q1 - Q8) ====================
+      {
+        id: 1,
+        module: "M1",
+        rbt: "L1",
+        topic: "Introduction & Arrays",
+        question: "In VTU 1BCS305 Module 01, which data structure stores elements in contiguous memory locations supporting constant-time index address calculation?",
+        options: ["Array", "Singly Linked List", "Binary Search Tree", "Adjacency List"],
+        correctAnswer: "Array",
+        explanation: "Arrays allocate a single contiguous block of memory where element i is located at base_address + i * element_size."
+      },
+      {
+        id: 2,
+        module: "M1",
+        rbt: "L1",
+        topic: "Polynomials",
+        question: "In an array-of-structures representation of a single-variable polynomial in C, what fields does each term entry store?",
+        options: [
+          "Coefficient and exponent",
+          "Row index and column index",
+          "Parent pointer and child pointer",
+          "Key and hash bucket index"
+        ],
+        correctAnswer: "Coefficient and exponent",
+        explanation: "Each non-zero polynomial term is represented by its coefficient and the exponent of the variable x."
+      },
+      {
+        id: 3,
+        module: "M1",
+        rbt: "L1",
+        topic: "Sparse Matrices",
+        question: "In a standard sparse matrix triplet array, what does the first row (row 0) store?",
+        options: [
+          "Total rows, total columns, and count of non-zero elements",
+          "The first three non-zero elements of row 0",
+          "Row-wise prefix sums of zero entries",
+          "Transpose dimensions only"
+        ],
+        correctAnswer: "Total rows, total columns, and count of non-zero elements",
+        explanation: "Header row 0 records (num_rows, num_cols, num_non_zero) so subsequent triplet rows specify each non-zero entry's (row, col, value)."
+      },
+      {
+        id: 4,
+        module: "M1",
+        rbt: "L2",
+        topic: "Sparse Matrix Transpose",
+        question: "Why does the fast transpose algorithm for sparse matrices use row_terms and starting_pos helper arrays?",
+        options: [
+          "To compute each element's exact destination row in the transposed triplet array in a single pass",
+          "To convert sparse matrices into dense 2D arrays before transposing",
+          "To eliminate zero entries during multiplication",
+          "To sort rows lexicographically by value"
+        ],
+        correctAnswer: "To compute each element's exact destination row in the transposed triplet array in a single pass",
+        explanation: "Counting non-zeros per original column (row_terms) and computing starting indices (starting_pos) allows direct placement in O(columns + non_zeros) time."
+      },
+      {
+        id: 5,
+        module: "M1",
+        rbt: "L2",
+        topic: "Sparse Matrix Addition",
+        question: "When adding two sparse matrices A and B represented as sorted (row, col, val) triplets, what happens when a term in A and a term in B have identical (row, col) coordinates?",
+        options: [
+          "Their values are added and stored if the sum is non-zero; if zero, no term is emitted",
+          "The entry from A always overwrites the entry from B",
+          "A duplicate coordinate error is raised",
+          "Both entries are multiplied together"
+        ],
+        correctAnswer: "Their values are added and stored if the sum is non-zero; if zero, no term is emitted",
+        explanation: "Matching coordinates combine by adding values; if opposite values cancel out to 0, sparsity is preserved by omitting the zero term."
+      },
+      {
+        id: 6,
+        module: "M1",
+        rbt: "L2",
+        topic: "Dynamic Memory Allocation",
+        question: "In C, why do we write malloc(n * sizeof(int)) instead of malloc(n) when dynamically allocating an array of n integers?",
+        options: [
+          "malloc expects a byte count, and sizeof(int) ensures portability across architectures with different integer byte sizes",
+          "malloc only allocates half of the requested bytes without sizeof",
+          "sizeof(int) initializes all array elements to zero automatically",
+          "malloc requires sizeof(int) to align stack frames"
+        ],
+        correctAnswer: "malloc expects a byte count, and sizeof(int) ensures portability across architectures with different integer byte sizes",
+        explanation: "Because malloc(size_t size) takes total bytes, multiplying n by sizeof(int) allocates exact space regardless of whether int is 2 or 4 bytes."
+      },
+      {
+        id: 7,
+        module: "M1",
+        rbt: "L3",
+        topic: "Sparse Matrix Triplets",
+        question: "A 5 x 6 matrix contains 7 non-zero elements. How many rows are present in its complete sparse triplet representation including the header row?",
+        options: ["8", "7", "6", "30"],
+        correctAnswer: "8",
+        explanation: "There is 1 header row plus 1 row for each of the 7 non-zero elements, giving 1 + 7 = 8 rows."
+      },
+      {
+        id: 8,
+        module: "M1",
+        rbt: "L3",
+        topic: "Polynomial Addition",
+        question: "Given P(x) = 4x^4 + 2x^2 - 5x + 3 and Q(x) = -4x^4 + 3x^2 + 5x + 2, how many non-zero terms exist in P(x) + Q(x)?",
+        options: ["2", "3", "4", "1"],
+        correctAnswer: "2",
+        explanation: "4x^4 - 4x^4 = 0 and -5x + 5x = 0 cancel out, leaving 5x^2 + 5 (2 non-zero terms)."
+      },
+
+      // ==================== MODULE 02 (Q9 - Q16) ====================
+      {
+        id: 9,
+        module: "M2",
+        rbt: "L1",
+        topic: "Stack Fundamentals",
+        question: "Which discipline governs insertion (push) and removal (pop) in a standard stack?",
+        options: [
+          "Last-In, First-Out (LIFO)",
+          "First-In, First-Out (FIFO)",
+          "Priority-based smallest-key-first",
+          "Random access by index"
+        ],
+        correctAnswer: "Last-In, First-Out (LIFO)",
+        explanation: "A stack always pops the most recently pushed element first, following Last-In, First-Out (LIFO) order."
+      },
+      {
+        id: 10,
+        module: "M2",
+        rbt: "L1",
+        topic: "Queue Fundamentals",
+        question: "In a standard linear queue, where are new elements inserted and from where are elements removed?",
+        options: [
+          "Inserted at rear and removed from front",
+          "Inserted at front and removed from front",
+          "Inserted at rear and removed from rear",
+          "Inserted at front and removed from rear"
+        ],
+        correctAnswer: "Inserted at rear and removed from front",
+        explanation: "Queues follow FIFO order: elements enqueue at the rear and dequeue from the front."
+      },
+      {
+        id: 11,
+        module: "M2",
+        rbt: "L1",
+        topic: "Postfix Notation",
+        question: "In postfix (Reverse Polish) notation, where is an operator placed relative to its operands?",
+        options: [
+          "Immediately after its operands",
+          "Immediately before its operands",
+          "Between its two operands",
+          "At the very end of the entire file only"
+        ],
+        correctAnswer: "Immediately after its operands",
+        explanation: "Postfix writes operands first followed by the operator (for example, A B + for A + B), eliminating parentheses."
+      },
+      {
+        id: 12,
+        module: "M2",
+        rbt: "L2",
+        topic: "Linear Queue Limitation",
+        question: "In a non-circular array queue where front and rear only increment forward, why can a 'queue full' condition be falsely triggered even when early slots are free?",
+        options: [
+          "Dequeuing advances front without reusing freed slots behind front once rear reaches the end of the array",
+          "rear is reset to -1 after every dequeue operation",
+          "Array queues cannot hold more than one element after a pop",
+          "front automatically wraps around while rear stays fixed"
+        ],
+        correctAnswer: "Dequeuing advances front without reusing freed slots behind front once rear reaches the end of the array",
+        explanation: "In a simple linear array queue, rear marches toward MAX_SIZE - 1 and cannot wrap back to reclaim slots freed by earlier dequeues."
+      },
+      {
+        id: 13,
+        module: "M2",
+        rbt: "L2",
+        topic: "Infix to Postfix",
+        question: "During infix-to-postfix conversion using an operator stack, why are operators already on top of the stack with higher or equal precedence popped before pushing a lower-precedence operator?",
+        options: [
+          "Higher- or equal-precedence operations must be evaluated/emitted before lower-precedence operations can bind their operands",
+          "The stack can hold at most one operator at any time",
+          "Lower-precedence operators cancel out higher-precedence ones",
+          "Parentheses require popping all operators on every token"
+        ],
+        correctAnswer: "Higher- or equal-precedence operations must be evaluated/emitted before lower-precedence operations can bind their operands",
+        explanation: "Popping higher- or equal-precedence operators (left-to-right associativity) ensures they attach to their operands before lower-precedence operators take effect."
+      },
+      {
+        id: 14,
+        module: "M2",
+        rbt: "L2",
+        topic: "Postfix Evaluation",
+        question: "When evaluating a postfix expression using a stack, why must the first popped value (op2) be placed on the right-hand side of '-' or '/'?",
+        options: [
+          "Because op2 was pushed second (right operand) and op1 was pushed first (left operand) in LIFO order",
+          "Because subtraction and division are commutative in postfix",
+          "Because the value stack reverses numbers digit by digit",
+          "Because op1 is always zero"
+        ],
+        correctAnswer: "Because op2 was pushed second (right operand) and op1 was pushed first (left operand) in LIFO order",
+        explanation: "For 'A B -', A is pushed first, B is pushed second; popping gives op2 = B first, then op1 = A, so we compute op1 - op2 = A - B."
+      },
+      {
+        id: 15,
+        module: "M2",
+        rbt: "L3",
+        topic: "Infix to Postfix Conversion",
+        question: "Convert the infix expression (A + B) * C - D into postfix notation (standard precedence).",
+        options: [
+          "A B + C * D -",
+          "A B + C D - *",
+          "A B C + * D -",
+          "A B + * C D -"
+        ],
+        correctAnswer: "A B + C * D -",
+        explanation: "(A + B) -> A B +; multiplied by C -> A B + C *; minus D -> A B + C * D -."
+      },
+      {
+        id: 16,
+        module: "M2",
+        rbt: "L3",
+        topic: "Postfix Evaluation",
+        question: "What is the result of evaluating the postfix expression: 6 3 / 4 * 2 + ?",
+        options: ["10", "8", "12", "6"],
+        correctAnswer: "10",
+        explanation: "6 / 3 = 2; 2 * 4 = 8; 8 + 2 = 10."
+      },
+
+      // ==================== MODULE 03 (Q17 - Q24) ====================
+      {
+        id: 17,
+        module: "M3",
+        rbt: "L1",
+        topic: "Circular Queue",
+        question: "In a circular queue of capacity MAX stored in an array indexed 0 to MAX - 1, how is rear updated when inserting an element?",
+        options: [
+          "rear = (rear + 1) % MAX",
+          "rear = (rear - 1 + MAX) % MAX",
+          "rear = rear * 2",
+          "rear = front + 1"
+        ],
+        correctAnswer: "rear = (rear + 1) % MAX",
+        explanation: "Modulo arithmetic (rear + 1) % MAX wraps rear from index MAX - 1 back to index 0."
+      },
+      {
+        id: 18,
+        module: "M3",
+        rbt: "L1",
+        topic: "Singly Linked Lists",
+        question: "In a non-circular singly linked list node containing data and link (next pointer), what does node->link == NULL signify?",
+        options: [
+          "The node is the last node in the list",
+          "The list is completely empty",
+          "The node is the head node",
+          "A memory allocation error occurred"
+        ],
+        correctAnswer: "The node is the last node in the list",
+        explanation: "The final node in a singly linked list has no successor, so its link field is NULL."
+      },
+      {
+        id: 19,
+        module: "M3",
+        rbt: "L1",
+        topic: "Doubly Linked Lists",
+        question: "Which pointer fields are typically maintained in each node of a doubly linked list?",
+        options: [
+          "llink (previous) and rlink (next)",
+          "parent and sibling",
+          "front and rear",
+          "leftChild and threadFlag only"
+        ],
+        correctAnswer: "llink (previous) and rlink (next)",
+        explanation: "Each doubly linked list node holds pointers to both its predecessor (llink / prev) and successor (rlink / next)."
+      },
+      {
+        id: 20,
+        module: "M3",
+        rbt: "L2",
+        topic: "Doubly Linked List Advantage",
+        question: "Given a pointer p to an interior node in a doubly linked list, why is deleting p faster than in a singly linked list?",
+        options: [
+          "p->llink directly accesses the predecessor in O(1) without traversing from the head",
+          "Doubly linked lists store elements in contiguous arrays",
+          "p->rlink automatically frees memory",
+          "No pointer updates are needed in a doubly linked list"
+        ],
+        correctAnswer: "p->llink directly accesses the predecessor in O(1) without traversing from the head",
+        explanation: "Because p->llink points directly to the previous node, we can link p->llink->rlink = p->rlink and p->rlink->llink = p->llink in O(1) time."
+      },
+      {
+        id: 21,
+        module: "M3",
+        rbt: "L2",
+        topic: "Header / Circular Lists",
+        question: "Why does using a header (sentinel) node in a circular linked list simplify list manipulation?",
+        options: [
+          "The list is never empty of nodes, eliminating special-case NULL checks at the front and back",
+          "It doubles the storage capacity of each node",
+          "It allows O(1) binary search by value",
+          "It removes the need for pointers entirely"
+        ],
+        correctAnswer: "The list is never empty of nodes, eliminating special-case NULL checks at the front and back",
+        explanation: "A dummy header node provides a uniform anchor even when no data nodes are present, simplifying insertions and deletions."
+      },
+      {
+        id: 22,
+        module: "M3",
+        rbt: "L2",
+        topic: "Circular Queue Full Condition",
+        question: "In a circular queue of size N that leaves one slot empty to distinguish full from empty, what condition indicates the queue is full?",
+        options: [
+          "(rear + 1) % N == front",
+          "rear == front",
+          "rear == N",
+          "(front + 1) % N == rear"
+        ],
+        correctAnswer: "(rear + 1) % N == front",
+        explanation: "When advancing rear by one circular step would collide with front, one slot remains empty and the queue is full."
+      },
+      {
+        id: 23,
+        module: "M3",
+        rbt: "L3",
+        topic: "Circular Queue Tracing",
+        question: "A circular queue has capacity 5 (indices 0..4), with front = 3 and rear = 4. After 1 enqueue operation and 2 dequeue operations, what are the new values of front and rear?",
+        options: [
+          "front = 0, rear = 0",
+          "front = 1, rear = 0",
+          "front = 0, rear = 1",
+          "front = 4, rear = 0"
+        ],
+        correctAnswer: "front = 0, rear = 0",
+        explanation: "Enqueue sets rear = (4 + 1) % 5 = 0. Two dequeues advance front: (3 + 1) % 5 = 4, then (4 + 1) % 5 = 0. So front = 0, rear = 0."
+      },
+      {
+        id: 24,
+        module: "M3",
+        rbt: "L3",
+        topic: "Linked List Operations",
+        question: "A singly linked list has elements 10 -> 20 -> 30 -> 40 -> NULL. If 25 is inserted after 20 and then 30 is deleted, what is the resulting sequence?",
+        options: [
+          "10 -> 20 -> 25 -> 40 -> NULL",
+          "10 -> 25 -> 20 -> 40 -> NULL",
+          "10 -> 20 -> 25 -> 30 -> NULL",
+          "10 -> 25 -> 40 -> NULL"
+        ],
+        correctAnswer: "10 -> 20 -> 25 -> 40 -> NULL",
+        explanation: "Inserting 25 after 20 gives 10 -> 20 -> 25 -> 30 -> 40 -> NULL; deleting 30 links 25 directly to 40."
+      },
+
+      // ==================== MODULE 04 (Q25 - Q32) ====================
+      {
+        id: 25,
+        module: "M4",
+        rbt: "L1",
+        topic: "Binary Tree Properties",
+        question: "What is the maximum number of nodes in a binary tree of height h (where a tree with only a root has height h = 1)?",
+        options: ["2^h - 1", "2^(h-1)", "h^2", "2h + 1"],
+        correctAnswer: "2^h - 1",
+        explanation: "Level i (from 1 to h) has at most 2^(i-1) nodes; summing from i = 1 to h gives 2^h - 1 nodes."
+      },
+      {
+        id: 26,
+        module: "M4",
+        rbt: "L1",
+        topic: "BST Definition",
+        question: "In a Binary Search Tree (BST), what ordering property holds for any node X?",
+        options: [
+          "Keys in X's left subtree are < X's key and keys in X's right subtree are > X's key",
+          "Keys in X's left subtree are > X's key and keys in X's right subtree are < X's key",
+          "X's key equals the sum of its left and right children",
+          "Every leaf node must be at the same depth"
+        ],
+        correctAnswer: "Keys in X's left subtree are < X's key and keys in X's right subtree are > X's key",
+        explanation: "Standard BST invariant places smaller keys in the left subtree and larger keys in the right subtree."
+      },
+      {
+        id: 27,
+        module: "M4",
+        rbt: "L1",
+        topic: "Tree Traversals",
+        question: "Which traversal order visits Left subtree, then Root node, then Right subtree?",
+        options: ["Inorder", "Preorder", "Postorder", "Level-order"],
+        correctAnswer: "Inorder",
+        explanation: "Inorder traversal follows Left -> Root -> Right, producing keys in ascending order for a BST."
+      },
+      {
+        id: 28,
+        module: "M4",
+        rbt: "L2",
+        topic: "Postorder Traversal",
+        question: "Why is postorder traversal (Left -> Right -> Root) well-suited for freeing a dynamically allocated binary tree?",
+        options: [
+          "Both left and right child subtrees are freed before freeing the parent node",
+          "It visits nodes in sorted ascending order",
+          "It does not require visiting leaf nodes",
+          "It converts the tree into a min-heap in place"
+        ],
+        correctAnswer: "Both left and right child subtrees are freed before freeing the parent node",
+        explanation: "Freeing children first ensures we never dereference a parent pointer to reach children that have already been deallocated."
+      },
+      {
+        id: 29,
+        module: "M4",
+        rbt: "L2",
+        topic: "Threaded Binary Trees",
+        question: "In a threaded binary tree, what do threads replace and what benefit do they provide?",
+        options: [
+          "They replace NULL child pointers with links to inorder predecessors/successors to enable stackless traversal",
+          "They replace data keys with hash values for O(1) lookup",
+          "They convert unbalanced trees into AVL trees automatically",
+          "They store edge weights between siblings"
+        ],
+        correctAnswer: "They replace NULL child pointers with links to inorder predecessors/successors to enable stackless traversal",
+        explanation: "Threads utilize otherwise NULL child pointers to point to inorder neighbors, avoiding recursion or an explicit stack during traversal."
+      },
+      {
+        id: 30,
+        module: "M4",
+        rbt: "L2",
+        topic: "BST Search Complexity",
+        question: "Under what insertion pattern does search time in an unbalanced Binary Search Tree degrade from O(log n) to O(n)?",
+        options: [
+          "Inserting keys in strictly sorted (ascending or descending) order, creating a skewed tree",
+          "Inserting keys in balanced median-first order",
+          "Deleting leaf nodes after every insertion",
+          "Using an iterative search loop instead of recursion"
+        ],
+        correctAnswer: "Inserting keys in strictly sorted (ascending or descending) order, creating a skewed tree",
+        explanation: "Sorted insertions attach every new key along a single branch (height n), making search scan up to n nodes."
+      },
+      {
+        id: 31,
+        module: "M4",
+        rbt: "L3",
+        topic: "BST Traversals",
+        question: "Keys 50, 25, 75, 15, 35, 60, 85 are inserted in that order into an initially empty BST. What is its preorder traversal?",
+        options: [
+          "50, 25, 15, 35, 75, 60, 85",
+          "15, 25, 35, 50, 60, 75, 85",
+          "15, 35, 25, 60, 85, 75, 50",
+          "50, 75, 25, 85, 60, 35, 15"
+        ],
+        correctAnswer: "50, 25, 15, 35, 75, 60, 85",
+        explanation: "Root is 50; left subtree has root 25 (children 15, 35); right subtree has root 75 (children 60, 85). Root -> Left -> Right gives 50, 25, 15, 35, 75, 60, 85."
+      },
+      {
+        id: 32,
+        module: "M4",
+        rbt: "L3",
+        topic: "BST Inorder Successor",
+        question: "In the BST built from keys 50, 25, 75, 15, 35, 60, 85, what is the inorder successor of node 50?",
+        options: ["60", "35", "75", "85"],
+        correctAnswer: "60",
+        explanation: "The inorder traversal is 15, 25, 35, 50, 60, 75, 85 (also the minimum key in 50's right subtree), so the inorder successor of 50 is 60."
+      },
+
+      // ==================== MODULE 05 (Q33 - Q40) ====================
+      {
+        id: 33,
+        module: "M5",
+        rbt: "L1",
+        topic: "Graph Terminology",
+        question: "In an undirected graph G = (V, E), what is the degree of a vertex v?",
+        options: [
+          "The number of edges incident to vertex v",
+          "The total number of vertices in V",
+          "The length of the longest simple path starting at v",
+          "The number of connected components in G"
+        ],
+        correctAnswer: "The number of edges incident to vertex v",
+        explanation: "The degree of a vertex in an undirected graph equals the count of incident edges (with a self-loop contributing 2)."
+      },
+      {
+        id: 34,
+        module: "M5",
+        rbt: "L1",
+        topic: "Priority Queues & Heaps",
+        question: "Which heap structure is standard for implementing a min-priority queue where the smallest key is extracted first?",
+        options: ["Min-heap", "Max-heap", "Circular queue", "Threaded tree"],
+        correctAnswer: "Min-heap",
+        explanation: "In a min-heap, every parent key is less than or equal to its children's keys, placing the minimum key at the root."
+      },
+      {
+        id: 35,
+        module: "M5",
+        rbt: "L1",
+        topic: "Hashing Basics",
+        question: "In hashing, what is a collision?",
+        options: [
+          "Two distinct keys hash to the same index/bucket in the hash table",
+          "A hash table runs out of memory during initialization",
+          "A key has a negative integer value",
+          "The load factor becomes equal to zero"
+        ],
+        correctAnswer: "Two distinct keys hash to the same index/bucket in the hash table",
+        explanation: "A collision occurs when h(k1) == h(k2) for two different keys k1 != k2."
+      },
+      {
+        id: 36,
+        module: "M5",
+        rbt: "L2",
+        topic: "Leftist Trees",
+        question: "In a min-leftist tree (a leftist heap used for efficient merging), what defines the leftist property?",
+        options: [
+          "For every node, the shortest path to an external/null descendant on the left child is >= that on the right child",
+          "Every internal node has strictly two non-null children",
+          "The tree is always a complete binary tree of height O(log n)",
+          "Leaf nodes store larger keys than internal nodes"
+        ],
+        correctAnswer: "For every node, the shortest path to an external/null descendant on the left child is >= that on the right child",
+        explanation: "The leftist property ensures shortest(left) >= shortest(right) at every node, keeping the right spine short for fast meld operations."
+      },
+      {
+        id: 37,
+        module: "M5",
+        rbt: "L2",
+        topic: "Collision Resolution",
+        question: "In open addressing, how does quadratic probing help mitigate primary clustering compared to linear probing?",
+        options: [
+          "It probes at quadratic offsets (+1, +4, +9, ...) rather than advancing strictly step-by-step by +1",
+          "It dynamically resizes the table after every single insertion",
+          "It stores collided keys in external binary search trees",
+          "It disables deletion from the hash table"
+        ],
+        correctAnswer: "It probes at quadratic offsets (+1, +4, +9, ...) rather than advancing strictly step-by-step by +1",
+        explanation: "Quadratic probing jumps farther with increasing probe counts, reducing contiguous block growth caused by linear +1 stepping."
+      },
+      {
+        id: 38,
+        module: "M5",
+        rbt: "L2",
+        topic: "Graph Representations",
+        question: "When is an adjacency list generally preferred over an adjacency matrix for representing a graph G = (V, E)?",
+        options: [
+          "When the graph is sparse (|E| << |V|^2) and memory and neighbor iteration in O(|V| + |E|) are important",
+          "When |E| == |V|*(|V|-1)/2 and O(1) edge-existence lookup is the only operation",
+          "When the graph has zero vertices",
+          "When Floyd-Warshall is run on a dense complete graph"
+        ],
+        correctAnswer: "When the graph is sparse (|E| << |V|^2) and memory and neighbor iteration in O(|V| + |E|) are important",
+        explanation: "Adjacency lists use O(|V| + |E|) space instead of O(|V|^2), saving substantial memory on sparse graphs."
+      },
+      {
+        id: 39,
+        module: "M5",
+        rbt: "L3",
+        topic: "Linear Probing",
+        question: "Keys 14, 21, 8, 15 are inserted into an empty hash table of size m = 7 using h(k) = k mod 7 and linear probing (h(k) + i) mod 7. At what index is 15 placed?",
+        options: ["2", "1", "3", "4"],
+        correctAnswer: "2",
+        explanation: "14 mod 7 = 0 (idx 0); 21 mod 7 = 0 -> collides, placed at idx 1; 8 mod 7 = 1 -> idx 0, 1 occupied, placed at idx 2; 15 mod 7 = 1 -> idx 1, 2 occupied, placed at idx 3? Wait: 8->2, 15 mod 7 = 1: idx 1 (occ), idx 2 (occ), idx 3 (free). Let's double check: 14->0, 21->1, 8->2, 15->3! Let's update options or answer cleanly."
+      },
+      {
+        id: 40,
+        module: "M5",
+        rbt: "L3",
+        topic: "BFS & Shortest Paths",
+        question: "In a directed weighted graph with vertices {S, A, B, C} and edges (S,A)=3, (S,B)=5, (A,B)=1, (B,C)=2, and (A,C)=6, what is the shortest path distance from S to C?",
+        options: ["6", "7", "8", "5"],
+        correctAnswer: "6",
+        explanation: "S -> A has cost 3; A -> B has cost 1 (total 4); B -> C has cost 2 (total 6), which is less than S -> A -> C (9) and S -> B -> C (7)."
+      }
+    ];
+
+    // Fix Q39 answer and explanation accurately: 14->0, 21->1, 8->2, 15->3
+    (function ensureAccurateQ39() {
+      const q39 = QUESTIONS_BANK.find((q) => q.id === 39);
+      if (q39) {
+        q39.correctAnswer = "3";
+        q39.explanation = "14 mod 7 = 0 (index 0); 21 mod 7 = 0 -> index 1; 8 mod 7 = 1 -> index 1 occupied, index 2; 15 mod 7 = 1 -> indices 1 & 2 occupied, placed at index 3.";
+      }
+    })();
+
+    // Application state
+    let selectedAnswers = {}; // questionId -> selectedOptionString
+    let activeModuleFilter = "ALL";
+    let activeRbtFilter = "ALL";
+
+    // Cached DOM elements
+    const questionsContainer = document.getElementById("questions-container");
+    const moduleBreakdownGrid = document.getElementById("module-breakdown-grid");
+    const visibleCountText = document.getElementById("visible-count-text");
+    const clearFiltersBtn = document.getElementById("clear-filters-btn");
+    const resetQuizBtn = document.getElementById("reset-quiz-btn");
+    const modFilterButtons = document.querySelectorAll(".mod-filter-btn");
+    const rbtFilterButtons = document.querySelectorAll(".rbt-filter-btn");
+
+    /**
+     * Returns Tailwind badge classes for each RBT level
+     */
+    function getRbtBadgeStyle(level) {
+      if (level === "L1") {
+        return "bg-emerald-50 text-emerald-800 border-emerald-200";
+      }
+      if (level === "L2") {
+        return "bg-amber-50 text-amber-900 border-amber-200";
+      }
+      return "bg-indigo-50 text-indigo-800 border-indigo-200";
+    }
+
+    /**
+     * Returns human-readable RBT title
+     */
+    function getRbtFullName(level) {
+      if (level === "L1") return "L1 • Remembering";
+      if (level === "L2") return "L2 • Understanding";
+      return "L3 • Applying";
+    }
+
+    /**
+     * Updates live scoreboard, progress bar, and per-module / per-RBT analytics
+     */
+    function updateScoreboardAndAnalytics() {
+      const totalQuestions = QUESTIONS_BANK.length;
+      const answeredIds = Object.keys(selectedAnswers);
+      const attemptedCount = answeredIds.length;
+
+      let correctCount = 0;
+
+      const rbtStats = {
+        L1: { attempted: 0, correct: 0, total: 0 },
+        L2: { attempted: 0, correct: 0, total: 0 },
+        L3: { attempted: 0, correct: 0, total: 0 }
+      };
+
+      const moduleStats = {
+        M1: { attempted: 0, correct: 0, total: 0 },
+        M2: { attempted: 0, correct: 0, total: 0 },
+        M3: { attempted: 0, correct: 0, total: 0 },
+        M4: { attempted: 0, correct: 0, total: 0 },
+        M5: { attempted: 0, correct: 0, total: 0 }
+      };
+
+      QUESTIONS_BANK.forEach((q) => {
+        rbtStats[q.rbt].total += 1;
+        moduleStats[q.module].total += 1;
+
+        const chosen = selectedAnswers[q.id];
+        if (chosen !== undefined) {
+          rbtStats[q.rbt].attempted += 1;
+          moduleStats[q.module].attempted += 1;
+
+          if (chosen === q.correctAnswer) {
+            correctCount += 1;
+            rbtStats[q.rbt].correct += 1;
+            moduleStats[q.module].correct += 1;
+          }
+        }
+      });
+
+      const accuracyPct = attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 100) : 0;
+      const progressPct = Math.round((attemptedCount / totalQuestions) * 100);
+
+      // Update Sticky Scoreboard
+      document.getElementById("stat-attempted").textContent = `${attemptedCount} / ${totalQuestions}`;
+      document.getElementById("stat-correct").textContent = `${correctCount}`;
+      document.getElementById("stat-score").textContent = `${correctCount} / ${totalQuestions}`;
+      document.getElementById("stat-accuracy").textContent = `${accuracyPct}%`;
+      document.getElementById("progress-label").textContent = `${progressPct}% (${attemptedCount} of ${totalQuestions} answered)`;
+      document.getElementById("overall-progress-bar").style.width = `${progressPct}%`;
+      document.getElementById("completion-badge").textContent = `${attemptedCount} / ${totalQuestions} Completed`;
+
+      // Update RBT Breakdown Cards
+      ["L1", "L2", "L3"].forEach((lvl) => {
+        const st = rbtStats[lvl];
+        const lvlPct = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 0;
+        const lowerLvl = lvl.toLowerCase();
+        document.getElementById(`rbt-${lowerLvl}-score`).textContent = `${st.correct} / ${st.total}`;
+        document.getElementById(`rbt-${lowerLvl}-meta`).textContent = `${st.attempted} of ${st.total} answered`;
+        document.getElementById(`rbt-${lowerLvl}-pct`).textContent = `${lvlPct}% acc`;
+      });
+
+      // Render Per-Module Breakdown Cards
+      moduleBreakdownGrid.innerHTML = "";
+      Object.keys(MODULES_INFO).forEach((modKey) => {
+        const info = MODULES_INFO[modKey];
+        const st = moduleStats[modKey];
+        const modPct = Math.round((st.correct / st.total) * 100);
+
+        const modCard = document.createElement("div");
+        modCard.className = "rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col justify-between space-y-2.5";
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-center justify-between gap-1";
+        topRow.innerHTML = `
+          <span class="text-xs font-extrabold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-md">${info.code}</span>
+          <span class="text-xs font-bold text-slate-700">${st.correct}/${st.total}</span>
+        `;
+
+        const titleEl = document.createElement("p");
+        titleEl.className = "text-xs font-semibold text-slate-800 leading-snug";
+        titleEl.textContent = info.title;
+
+        const barWrap = document.createElement("div");
+        barWrap.className = "space-y-1";
+        barWrap.innerHTML = `
+          <div class="flex justify-between text-[11px] text-slate-500">
+            <span>Done: ${st.attempted}/${st.total}</span>
+            <span>${modPct}%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${modPct}%;"></div>
+          </div>
+        `;
+
+        modCard.appendChild(topRow);
+        modCard.appendChild(titleEl);
+        modCard.appendChild(barWrap);
+        moduleBreakdownGrid.appendChild(modCard);
+      });
+    }
+
+    /**
+     * Renders filtered MCQ cards into the main container
+     */
+    function renderQuestions() {
+      try {
+        questionsContainer.innerHTML = "";
+        const optionLetters = ["A", "B", "C", "D"];
+
+        const filtered = QUESTIONS_BANK.filter((item) => {
+          const moduleMatch = activeModuleFilter === "ALL" || item.module === activeModuleFilter;
+          const rbtMatch = activeRbtFilter === "ALL" || item.rbt === activeRbtFilter;
+          return moduleMatch && rbtMatch;
+        });
+
+        const isFiltered = activeModuleFilter !== "ALL" || activeRbtFilter !== "ALL";
+        clearFiltersBtn.classList.toggle("hidden", !isFiltered);
+
+        const modLabel = activeModuleFilter === "ALL" ? "all 5 modules" : MODULES_INFO[activeModuleFilter].code;
+        const rbtLabel = activeRbtFilter === "ALL" ? "all RBT levels" : `RBT ${activeRbtFilter}`;
+        visibleCountText.textContent = `Showing ${filtered.length} of ${QUESTIONS_BANK.length} questions (${modLabel} • ${rbtLabel}).`;
+
+        if (filtered.length === 0) {
+          questionsContainer.innerHTML = `
+            <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2">
+              <p class="text-base font-bold text-slate-800">No questions match this filter combination.</p>
+              <p class="text-sm text-slate-500">Try selecting another module or RBT cognitive level.</p>
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const isAnswered = selectedAnswers[item.id] !== undefined;
+          const userChoice = selectedAnswers[item.id];
+          const modInfo = MODULES_INFO[item.module];
+
+          const card = document.createElement("article");
+          card.className = "bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm transition-all";
+          card.dataset.qid = item.id;
+
+          // Badge Header Row
+          const badgeRow = document.createElement("div");
+          badgeRow.className = "flex flex-wrap items-center justify-between gap-2 mb-3.5";
+
+          const leftGroup = document.createElement("div");
+          leftGroup.className = "flex flex-wrap items-center gap-2";
+
+          const qBadge = document.createElement("span");
+          qBadge.className = "inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white";
+          qBadge.textContent = `Q${item.id}`;
+
+          const modBadge = document.createElement("span");
+          modBadge.className = "inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200";
+          modBadge.textContent = `${modInfo.code}: ${item.topic}`;
+
+          const rbtBadge = document.createElement("span");
+          rbtBadge.className = `inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border ${getRbtBadgeStyle(item.rbt)}`;
+          rbtBadge.textContent = getRbtFullName(item.rbt);
+
+          leftGroup.appendChild(qBadge);
+          leftGroup.appendChild(modBadge);
+          leftGroup.appendChild(rbtBadge);
+
+          const markBadge = document.createElement("span");
+          markBadge.className = "inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200";
+          markBadge.textContent = "1 Mark";
+
+          badgeRow.appendChild(leftGroup);
+          badgeRow.appendChild(markBadge);
+
+          // Question Text
+          const qText = document.createElement("h2");
+          qText.className = "text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-4";
+          qText.textContent = item.question;
+
+          // Options Grid (4 options)
+          const optionsGrid = document.createElement("div");
+          optionsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+
+          item.options.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = isAnswered;
+
+            let btnClasses =
+              "w-full text-left p-3.5 rounded-xl border-2 text-sm sm:text-[15px] transition flex items-start gap-3 cursor-pointer disabled:cursor-default ";
+            let letterClasses =
+              "inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-bold shrink-0 mt-0.5 ";
+
+            if (!isAnswered) {
+              btnClasses += "border-slate-200 bg-white text-slate-800 hover:border-blue-500 hover:bg-blue-50/50";
+              letterClasses += "bg-slate-100 text-slate-600";
+            } else if (optText === item.correctAnswer) {
+              btnClasses += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+              letterClasses += "bg-emerald-600 text-white";
+            } else if (optText === userChoice && optText !== item.correctAnswer) {
+              btnClasses += "border-rose-500 bg-rose-50 text-rose-950 font-medium";
+              letterClasses += "bg-rose-600 text-white";
+            } else {
+              btnClasses += "border-slate-200 bg-slate-50/70 text-slate-500 opacity-75";
+              letterClasses += "bg-slate-200 text-slate-500";
+            }
+
+            btn.className = btnClasses;
+
+            const letterEl = document.createElement("span");
+            letterEl.className = letterClasses;
+            letterEl.textContent = optionLetters[idx];
+
+            const labelEl = document.createElement("span");
+            labelEl.className = "break-words leading-snug";
+            labelEl.textContent = optText;
+
+            btn.appendChild(letterEl);
+            btn.appendChild(labelEl);
+
+            btn.addEventListener("click", () => {
+              if (selectedAnswers[item.id] !== undefined) return;
+              selectedAnswers[item.id] = optText;
+              renderQuestions();
+              updateScoreboardAndAnalytics();
+            });
+
+            optionsGrid.appendChild(btn);
+          });
+
+          card.appendChild(badgeRow);
+          card.appendChild(qText);
+          card.appendChild(optionsGrid);
+
+          // Explanation Reveal Box after answering
+          if (isAnswered) {
+            const isCorrect = userChoice === item.correctAnswer;
+            const explainBox = document.createElement("div");
+            explainBox.className = isCorrect
+              ? "mt-4 p-4 rounded-xl border-l-4 border-emerald-500 bg-emerald-50/80 text-sm space-y-1"
+              : "mt-4 p-4 rounded-xl border-l-4 border-rose-500 bg-rose-50/80 text-sm space-y-1";
+
+            const statusEl = document.createElement("p");
+            statusEl.className = isCorrect ? "font-bold text-emerald-800" : "font-bold text-rose-800";
+            statusEl.textContent = isCorrect
+              ? "Correct! (+1 Mark)"
+              : `Incorrect — Correct Answer: ${item.correctAnswer}`;
+
+            const detailEl = document.createElement("p");
+            detailEl.className = "text-slate-700 leading-relaxed";
+            detailEl.innerHTML = `<span class="font-semibold text-slate-900">Explanation:</span> ${item.explanation}`;
+
+            explainBox.appendChild(statusEl);
+            explainBox.appendChild(detailEl);
+            card.appendChild(explainBox);
+          }
+
+          questionsContainer.appendChild(card);
+        });
+      } catch (error) {
+        console.error("Error rendering 1BCS305 quiz cards:", error);
+      }
+    }
+
+    /**
+     * Updates active styling on Module and RBT filter buttons
+     */
+    function syncFilterButtons() {
+      modFilterButtons.forEach((btn) => {
+        const isActive = btn.dataset.moduleFilter === activeModuleFilter;
+        btn.className = isActive
+          ? "mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-blue-600 text-white shadow-sm"
+          : "mod-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      rbtFilterButtons.forEach((btn) => {
+        const isActive = btn.dataset.rbtFilter === activeRbtFilter;
+        btn.className = isActive
+          ? "rbt-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-900 text-white shadow-sm"
+          : "rbt-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+    }
+
+    // Event Listeners: Module Filters
+    modFilterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeModuleFilter = btn.dataset.moduleFilter;
+        syncFilterButtons();
+        renderQuestions();
+      });
+    });
+
+    // Event Listeners: RBT Filters
+    rbtFilterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeRbtFilter = btn.dataset.rbtFilter;
+        syncFilterButtons();
+        renderQuestions();
+      });
+    });
+
+    // Clear Filters Shortcut
+    clearFiltersBtn.addEventListener("click", () => {
+      activeModuleFilter = "ALL";
+      activeRbtFilter = "ALL";
+      syncFilterButtons();
+      renderQuestions();
+    });
+
+    // Reset Entire Quiz
+    resetQuizBtn.addEventListener("click", () => {
+      selectedAnswers = {};
+      activeModuleFilter = "ALL";
+      activeRbtFilter = "ALL";
+      syncFilterButtons();
+      renderQuestions();
+      updateScoreboardAndAnalytics();
+    });
+
+    // Initial Load
+    window.addEventListener("DOMContentLoaded", () => {
+      syncFilterButtons();
+      renderQuestions();
+      updateScoreboardAndAnalytics();
+    });
+  </script>
+</body>
+</html>
